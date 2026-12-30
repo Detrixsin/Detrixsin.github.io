@@ -21,14 +21,22 @@ addEventListener('DOMContentLoaded', () => {
       a.className = 'ln'; b.append(...h.childNodes); a.append(b); h.append(a); h.classList.add('up');
     });
     $('.big-line').forEach(h => h.classList.add('up'));
-    $('.tile, .big, .wall button, .row button, .beside button, .work button, .show button, .paper > a, .certs button').forEach(e => { if (!at || e.closest('.slide')?.id !== at) e.classList.add('rv'); });
-    $('.cap p, .cap a, .facts li, .head .lead, .head .btn, .paper > div, .work p, .certs h3, .certs p, .step h2, .clip').forEach(e => e.classList.add('fd'));
+    $('.tile, .big, .wall button, .row button, .beside button, ' + (CSS.supports('animation-timeline', 'view()') ? '' : '.work button, ') + '.show button, .paper > a, .certs button').forEach(e => { if (!at || e.closest('.slide')?.id !== at) e.classList.add('rv'); });
+    $('.cap p, .cap a, .facts li, .head .lead, .head .btn, .paper > div, .work p, .certs h3, .certs p, .step h2, .clip, .res > *').forEach(e => e.classList.add('fd'));
     const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
-      e.target.style.setProperty('--d', Math.min(i, 5) * .08 + 's'); e.target.classList.add('in'); io.unobserve(e.target);
-      setTimeout(() => e.target.classList.remove('rv', 'fd', 'up', 'in'), 2800);
+      const t = e.target, im = t.matches('.rv') && t.querySelector('img');
+      io.unobserve(t);
+      const go = () => { t.style.setProperty('--d', Math.min(i, 5) * .08 + 's'); t.classList.add('in'); setTimeout(() => t.classList.remove('rv', 'fd', 'up', 'in'), 2800); };
+      if (im) { im.loading = 'eager'; im.decode().then(go, go); } else go();
     }), { rootMargin: '0px 0px -7% 0px', threshold: .08 });
     $('.rv, .fd, .up').forEach(e => io.observe(e));
   }
+  // once the page is up, fetch the pictures further down so they are ready before you reach them
+  addEventListener('load', async () => {
+    if (navigator.connection && navigator.connection.saveData) return;
+    const q = $('main img[loading=lazy]'), next = async () => { for (let i; i = q.shift();) { i.loading = 'eager'; await i.decode().catch(() => {}); } };
+    next(); next();
+  });
   // design: thumbnails swap the big picture
   $('.slide').forEach(s => {
     const big = s.querySelector('.big'), img = s.querySelector('.big img'), th = $('.thumbs button', s);

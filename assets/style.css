@@ -81,6 +81,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .row img{width:100%}
 .row.few::after{content:"";flex:1.6 1 0}
 .beside{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(2rem,6vw,7rem);align-items:start}
+.stove{grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:center}
+.stove button,.stove img{width:100%}.stove img{height:min(78vh,46rem);object-fit:cover}
 
 .paper{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.5rem,6vw,7rem);padding:clamp(2.5rem,5vw,5rem) var(--pad);align-items:center}
 .paper img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -95,7 +97,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,7vw,8rem);align-items:center;padding:clamp(3rem,7vw,7.5rem) var(--pad)}
 .work:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .work:nth-of-type(even) button{order:2}
-.work button img{max-height:88vh;width:auto;margin:auto}
+.work button{width:100%}
+.work button img{width:min(100%,calc(88vh*var(--r)));height:auto;aspect-ratio:var(--r);margin:auto}
 .work .yr{margin:.8rem 0 1.6rem}
 .work .turn{font-family:var(--head);font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.15}
 
@@ -107,6 +110,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .show .set button:first-child,.show .set.two button{grid-column:span 6}
 .show .set img{width:100%}
 
+.res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:1.5rem clamp(2rem,5vw,6rem);margin:0 var(--pad);padding:clamp(2.5rem,4.5vw,4.5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4.75rem}
+.res h2{font-size:clamp(1.8rem,2.7vw,2.7rem)}
+.ent+.ent{margin-top:2.8rem}
+.ent .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 2rem}
+.ent h3{font-size:clamp(1.45rem,1.8vw,1.8rem)}
+.ent .hd span,.ent .role{color:var(--mute)}.ent .role i{font-style:normal;color:var(--violet)}
+.res ul,.res ol{margin:.9rem 0 0;padding-left:1.2rem;max-width:72ch}.res ol{margin-top:0}
+.res li+li{margin-top:.6rem}.res ol li+li{margin-top:1.3rem}.res li::marker{color:var(--violet)}
+.ent .sub{max-width:72ch;margin-top:.6rem}.ent .sub:first-child{margin-top:0}.res b{font-weight:500}
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:3.5rem 1.6rem;padding:0 var(--pad);align-items:start}
 .certs button{width:100%}
 .certs img{width:100%;height:15rem;object-fit:contain;background:#ffffff0a;border:1px solid var(--line);padding:1.2rem}
@@ -127,7 +139,7 @@ dialog .x{top:.4rem;right:var(--pad)}dialog .p{top:.4rem;left:var(--pad)}dialog 
  .top nav a[aria-current]{background:none;color:var(--violet)}
  .hero{height:78svh}
  .hero img{object-position:42% 50%}
- .tiles,.doors,.beside,.paper,.work,.work:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+ .res,.tiles,.doors,.beside,.paper,.work,.work:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
  .work:nth-of-type(even) button{order:0}
  .big{height:52vw}
  .cap{flex-direction:column}
@@ -139,6 +151,10 @@ dialog .x{top:.4rem;right:var(--pad)}dialog .p{top:.4rem;left:var(--pad)}dialog 
 .anim .rv img{opacity:0;clip-path:inset(70% 0 0);scale:1.14}
 .anim .rv.in img{opacity:1;clip-path:inset(0);scale:1;transition:opacity .5s var(--d,0s),clip-path 1.25s cubic-bezier(.16,1,.3,1) var(--d,0s),scale 1.7s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1)}
 .anim .tile.rv:not(.in){background:none}.anim .tile.rv:not(.in) span,.anim .tile.rv:not(.in)::after{opacity:0}
+@supports(animation-timeline:view()){
+ .anim .work button img{animation:bloom linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@keyframes bloom{from{opacity:0;translate:0 3.5rem;scale:.94}}
 .anim .fd{opacity:0;translate:0 2rem}
 .anim .fd.in{opacity:1;translate:0 0;transition:opacity 1s var(--d,0s),translate 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s)}
 .anim .up .ln>span{translate:0 112%}
