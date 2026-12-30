@@ -40,19 +40,29 @@ addEventListener('DOMContentLoaded', () => {
   // design: thumbnails swap the big picture
   $('.slide').forEach(s => {
     const big = s.querySelector('.big'), img = s.querySelector('.big img'), th = $('.thumbs button', s);
+    // fetch the light copy of every picture as the project comes near, so a click shows it at once
+    const got = new Map(), mid = b => b.dataset.mid || b.dataset.full;
+    const load = u => { if (!got.has(u)) { const i = new Image(); i.src = u; const o = { i, ok: false }; o.p = i.decode().then(() => { o.ok = true; }, () => { got.delete(u); }); got.set(u, o); } return got.get(u); };
+    const warm = () => th.forEach(b => load(mid(b)));
+    if ('IntersectionObserver' in window && !(navigator.connection && navigator.connection.saveData)) { const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); warm(); } }, { rootMargin: '150% 0px' }); near.observe(s); }
+    th.forEach(b => b.addEventListener('pointerenter', () => load(mid(b))));
     th.forEach(b => b.onclick = () => {
       th.forEach(t => t.setAttribute('aria-pressed', t === b));
       const src = big.dataset.full = b.dataset.full;
       const swap = () => {
         if (big.dataset.full !== src) return;
-        img.removeAttribute('srcset'); img.src = src; big.classList.toggle('studio', b.dataset.bg === 'studio'); big.classList.toggle('dark', b.dataset.bg === 'dark'); img.alt = b.querySelector('img').alt;
+        const m = mid(b);
+        // light copy if it is here, else the thumbnail; then sharpen in place
+        img.removeAttribute('srcset'); img.src = load(m).ok ? m : b.querySelector('img').src;
+        const up = u => load(u).p.then(() => { if (big.dataset.full === src && got.has(u)) img.src = u; });
+        up(m).then(() => { if (src !== m && big.dataset.full === src && big.clientWidth * devicePixelRatio > 1500) up(src); });
+        big.classList.toggle('studio', b.dataset.bg === 'studio'); big.classList.toggle('dark', b.dataset.bg === 'dark'); img.alt = b.querySelector('img').alt;
       };
       if (calm) return swap();
-      const next = new Image(); next.src = src;
-      const out = img.animate({ opacity: [1, 0] }, { duration: 220, easing: 'ease-in', fill: 'forwards' });
-      Promise.all([out.finished, next.decode().catch(() => {})]).then(() => {
+      const out = img.animate({ opacity: [1, 0] }, { duration: 110, easing: 'ease-in', fill: 'forwards' });
+      load(mid(b)); out.finished.then(() => {
         swap(); out.cancel();
-        if (big.dataset.full === src) img.animate({ opacity: [0, 1], scale: [1.035, 1] }, { duration: 800, easing: 'cubic-bezier(.16,1,.3,1)' });
+        if (big.dataset.full === src) img.animate({ opacity: [0, 1], scale: [1.02, 1] }, { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
       }).catch(() => {});
     });
   });

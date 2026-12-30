@@ -2,13 +2,13 @@
 @view-transition{navigation:auto}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font:350 1.125rem/1.7 Jost,system-ui,sans-serif}
+body{margin:0;font:350 clamp(1.125rem,.95rem + .45vw,1.5rem)/1.65 Jost,system-ui,sans-serif}
 .p-design{background:var(--studio)}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(3.2rem,8.6vw,9rem)}
 h2{font-size:clamp(2.2rem,4.4vw,4.4rem)}
-h3{font-size:1.4rem}
+h3{font-size:clamp(1.4rem,1.7vw,2rem)}
 p{max-width:60ch}p+p{margin-top:1em}
 img,video{display:block;max-width:100%;height:auto}
 a{color:var(--ink);text-decoration-color:var(--violet);text-decoration-thickness:1px;text-underline-offset:.4em}
@@ -23,15 +23,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--pad);min-height:4.75rem;background:var(--bg)}
 .p-design .top{background:var(--studio)}
-.top .name{text-decoration:none;font-family:var(--head);font-size:1.5rem}
+.top .name{text-decoration:none;font-family:var(--head);font-size:clamp(1.5rem,1.7vw,2rem)}
 .top nav{display:flex;gap:clamp(1.2rem,2.8vw,2.8rem)}
-.top nav a{color:var(--mute);text-decoration:none;font-size:.97rem;padding:.4rem 0;transition:color .3s}
+.top nav a{color:var(--mute);text-decoration:none;font-size:clamp(1.05rem,.95rem + .25vw,1.3rem);padding:.4rem 0;transition:color .3s}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
 .top nav a,.who .contact a{background:linear-gradient(var(--violet),var(--violet)) 100% 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .3s}
 .top nav a:hover,.top nav a[aria-current],.who .contact a:hover{background-size:100% 1px;background-position:0 100%}
 .menu{display:none;padding:.6rem 0}
 .head{padding:clamp(5rem,12vw,11rem) var(--pad) clamp(3rem,7vw,6rem)}
-.head .lead{margin-top:1.6rem;font-size:1.15rem}
+.head .lead{margin-top:1.6rem;font-size:1.12em}
 .foot{margin-top:var(--gap);padding:3rem var(--pad);display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;border-top:1px solid var(--line)}
 
 .hero{position:relative;height:calc(100svh - 4.75rem);min-height:26rem;overflow:hidden}
@@ -94,20 +94,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wall button{display:block;width:100%;margin-bottom:1rem;overflow:hidden;break-inside:avoid}
 .wall img{width:100%}
 
-.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,7vw,8rem);align-items:center;padding:clamp(3rem,7vw,7.5rem) var(--pad)}
-.work:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.work{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4.5vw,5.5rem);align-items:center;padding:clamp(2rem,3.5vw,4rem) var(--pad)}
+.work:nth-of-type(even){grid-template-columns:minmax(0,1fr) auto}
+.work p{max-width:46ch;font-size:clamp(1.2rem,.75rem + .95vw,2rem);line-height:1.55;text-wrap:pretty}
+.work h2{font-size:clamp(2.4rem,4.6vw,5.4rem)}
 .work:nth-of-type(even) button{order:2}
-.work button{width:100%}
-.work button img{width:min(100%,calc(88vh*var(--r)));height:auto;aspect-ratio:var(--r);margin:auto}
+.work button img{width:min(54vw,calc(86vh*var(--r)));height:auto;aspect-ratio:var(--r);margin:auto}
 .work .yr{margin:.8rem 0 1.6rem}
 .work .turn{font-family:var(--head);font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.15}
 
 .show{padding:0 var(--pad)}
 .show+.show{margin-top:var(--gap)}
-.show h2{padding-bottom:.5rem}.show .lead{padding-bottom:2rem}
+.show h2{padding-bottom:.5rem;text-wrap:wrap}.show h2 em{font-style:italic}.show h2 i{font:500 1.5em/0 Jost,sans-serif;vertical-align:-.08em;color:var(--violet)}.show .lead{font-size:1.12em}.show .lead{padding-bottom:2rem}
 .show .set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
 .show .set button{grid-column:span 3;overflow:hidden}
-.show .set button:first-child,.show .set.two button{grid-column:span 6}
+.show .set button:first-child{grid-column:span 6}
 .show .set img{width:100%}
 
 .res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:1.5rem clamp(2rem,5vw,6rem);margin:0 var(--pad);padding:clamp(2.5rem,4.5vw,4.5rem) 0;border-top:1px solid var(--line);scroll-margin-top:4.75rem}
@@ -122,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:3.5rem 1.6rem;padding:0 var(--pad);align-items:start}
 .certs button{width:100%}
 .certs img{width:100%;height:15rem;object-fit:contain;background:#ffffff0a;border:1px solid var(--line);padding:1.2rem}
-.certs h3{margin:1.1rem 0 .3rem}.certs p{color:var(--mute);font-size:1rem}
+.certs h3{margin:1.1rem 0 .3rem}.certs p{color:var(--mute);font-size:.92em}
 
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d0c11fa;color:var(--ink)}
 dialog img{position:absolute;inset:4rem 1rem 1rem;width:calc(100% - 2rem);height:calc(100% - 5rem);object-fit:contain}
@@ -130,6 +131,7 @@ dialog button{position:absolute;z-index:2;padding:.8rem 0}
 dialog button:hover{color:var(--violet)}
 dialog .x{top:.4rem;right:var(--pad)}dialog .p{top:.4rem;left:var(--pad)}dialog .n{top:.4rem;left:calc(var(--pad) + 6rem)}
 
+@media(max-width:1250px){.work button img{width:min(44vw,calc(86vh*var(--r)))}}
 @media(max-width:820px){
  .js .menu{display:block}
  .top,.top nav{flex-wrap:wrap}
@@ -141,10 +143,12 @@ dialog .x{top:.4rem;right:var(--pad)}dialog .p{top:.4rem;left:var(--pad)}dialog 
  .hero img{object-position:42% 50%}
  .res,.tiles,.doors,.beside,.paper,.work,.work:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
  .work:nth-of-type(even) button{order:0}
+ .work button img{width:100%}
+ .work p{max-width:none}
  .big{height:52vw}
  .cap{flex-direction:column}
  .wall{columns:2;column-gap:.6rem}.wall button{margin-bottom:.6rem}
- .show .set button,.show .set.two button{grid-column:1/-1}
+ .show .set{gap:.6rem}
 }
 /* motion: site.js adds .anim only when motion is welcome, so everything shows without it */
 .big{overflow:clip}.anim .rv{overflow:clip}
