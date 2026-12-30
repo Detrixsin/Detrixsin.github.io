@@ -65,7 +65,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .big img{width:100%;height:100%;object-fit:contain}
 .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem 4rem;padding:2.2rem var(--pad) 0}
 .cap h2{margin-bottom:.8rem}.cap p{color:var(--mute)}.cap a{display:inline-block;margin-top:1.1rem}
-.thumbs{display:flex;gap:.7rem;overflow-x:auto;padding:4px;max-width:100%}
+html{scrollbar-color:#6e6e6e #313131}
+.thumbs{display:flex;gap:.7rem;overflow-x:auto;padding:4px 4px 10px;max-width:100%;scrollbar-width:thin;scrollbar-color:#6e6e6e transparent}
 .thumbs button{flex:0 0 auto;opacity:.45;transition:opacity .3s}
 .thumbs img{height:4.2rem;width:6.6rem;object-fit:cover}
 .thumbs button:hover,.thumbs button[aria-pressed=true]{opacity:1}
