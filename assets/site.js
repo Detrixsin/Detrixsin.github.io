@@ -29,17 +29,6 @@ addEventListener('DOMContentLoaded', () => {
     }), { rootMargin: '0px 0px -7% 0px', threshold: .08 });
     $('.rv, .fd, .up').forEach(e => io.observe(e));
   }
-  // a small label follows the mouse over pictures
-  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    const c = document.createElement('div'); c.className = 'cur'; c.setAttribute('aria-hidden', 'true'); document.body.append(c);
-    let x = 0, y = 0, cx = 0, cy = 0, run = false, on = null;
-    const step = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px,${cy}px)`; if (on || Math.abs(x - cx) > .5) requestAnimationFrame(step); else run = false; };
-    const hit = t => { const n = t instanceof Element ? t.closest('.tile, [data-full]:not(.thumbs *)') : null; if (n !== on) { on = n; c.classList.toggle('on', !!n); if (n) c.textContent = n.matches('.tile') ? 'Open' : 'View'; } };
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!on) { cx = x; cy = y; } hit(e.target); if (on && !run) { run = true; step(); } });
-    addEventListener('scroll', () => { if (on) hit(document.elementFromPoint(x, y)); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => hit(null));
-    addEventListener('click', () => { on = null; c.classList.remove('on'); });
-  }
   // design: thumbnails swap the big picture
   $('.slide').forEach(s => {
     const big = s.querySelector('.big'), img = s.querySelector('.big img'), th = $('.thumbs button', s);
