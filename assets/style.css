@@ -27,7 +27,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top nav{display:flex;gap:clamp(1.2rem,2.8vw,2.8rem)}
 .top nav a{color:var(--mute);text-decoration:none;font-size:.97rem;padding:.4rem 0;transition:color .3s}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
-.top nav a{border-bottom:1px solid transparent}.top nav a[aria-current]{border-color:var(--violet)}
+.top nav a,.who .contact a{background:linear-gradient(var(--violet),var(--violet)) 100% 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.top nav a:hover,.top nav a[aria-current],.who .contact a:hover{background-size:100% 1px;background-position:0 100%}
 .menu{display:none;padding:.6rem 0}
 .head{padding:clamp(5rem,12vw,11rem) var(--pad) clamp(3rem,7vw,6rem)}
 .head .lead{margin-top:1.6rem;font-size:1.15rem}
@@ -35,14 +36,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .hero{position:relative;height:calc(100svh - 4.75rem);min-height:26rem;overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:linear-gradient(#000 70%,transparent)}
-.hero h1{position:absolute;left:var(--pad);bottom:clamp(1.5rem,4vw,3.5rem);line-height:.98}
+.who{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(1.5rem,3.4vw,3rem)}
+.who h1{line-height:.98}
+.ln{display:block;overflow:clip;overflow-clip-margin:.04em;padding-bottom:.06em;margin-bottom:-.06em}.ln>span{display:block}
+.who .sub{margin-top:1.3rem;font-size:clamp(1.15rem,1.7vw,1.55rem);letter-spacing:.02em}.who .sub i{font-style:normal;color:var(--violet);padding:0 .35em}
+.who .contact{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.3rem 2rem}
+.who .contact a{color:var(--mute);text-decoration:none}
 .intro{padding:var(--gap) var(--pad)}
-.intro p{font-family:var(--head);font-size:clamp(1.7rem,3.3vw,3.3rem);line-height:1.3;max-width:24em;text-wrap:balance}
+.big-line{font-size:clamp(3.4rem,13.2vw,15rem);line-height:1;text-align:center;cursor:default}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;overflow:clip;overflow-clip-margin:.02em;padding:.12em 0 .24em;margin:-.12em 0 -.24em}
+.c b{display:inline-block;font-weight:400;transition:translate .5s cubic-bezier(.2,.7,.2,1),color .5s}
+.c:hover b{translate:0 -.09em;color:var(--violet);transition-duration:.12s}
 .tiles,.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,1.4vw,1.5rem);padding:0 var(--pad)}
 .doors{margin-top:var(--gap)}
 .tile{position:relative;text-decoration:none;color:var(--ink);overflow:hidden;background:var(--studio);}
 .tile::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#14121ad9)}
 .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile span{transition:opacity .8s .3s,translate .6s cubic-bezier(.2,.7,.2,1)}.tile:hover span{translate:.5rem 0}
 .tile:hover img{transform:scale(1.035)}
 .tile span{position:absolute;z-index:1;left:clamp(1.1rem,2vw,2rem);bottom:clamp(.9rem,1.6vw,1.6rem);font-family:var(--head);font-size:clamp(1.5rem,2.3vw,2.2rem)}
 
@@ -113,7 +124,7 @@ dialog .x{top:.4rem;right:var(--pad)}dialog .p{top:.4rem;left:var(--pad)}dialog 
  .js .top nav{display:none;flex-direction:column;gap:0;width:100%;padding-bottom:1.5rem}
  .js .top.open nav{display:flex}
  .top nav a{padding:.7rem 0;font-size:1.6rem;font-family:var(--head)}
- .top nav a[aria-current]{border-color:transparent;color:var(--violet)}
+ .top nav a[aria-current]{background:none;color:var(--violet)}
  .hero{height:78svh}
  .hero img{object-position:42% 50%}
  .tiles,.doors,.beside,.paper,.work,.work:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
@@ -123,4 +134,40 @@ dialog .x{top:.4rem;right:var(--pad)}dialog .p{top:.4rem;left:var(--pad)}dialog 
  .wall{columns:2;column-gap:.6rem}.wall button{margin-bottom:.6rem}
  .show .set button,.show .set.two button{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
+/* motion: site.js adds .anim only when motion is welcome, so everything shows without it */
+.big{overflow:clip}.anim .rv{overflow:clip}
+.anim .rv img{opacity:0;clip-path:inset(70% 0 0);scale:1.14}
+.anim .rv.in img{opacity:1;clip-path:inset(0);scale:1;transition:opacity .5s var(--d,0s),clip-path 1.25s cubic-bezier(.16,1,.3,1) var(--d,0s),scale 1.7s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1)}
+.anim .tile.rv:not(.in){background:none}.anim .tile.rv:not(.in) span,.anim .tile.rv:not(.in)::after{opacity:0}
+.anim .fd{opacity:0;translate:0 2rem}
+.anim .fd.in{opacity:1;translate:0 0;transition:opacity 1s var(--d,0s),translate 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.anim .up .ln>span{translate:0 112%}
+.anim .up.in .ln>span{translate:0 0;transition:translate 1.2s cubic-bezier(.16,1,.3,1)}
+.anim .big-line.up b{translate:0 125%}
+.anim .big-line.up.in b{translate:0 0;transition:translate 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*45ms)}
+.anim .hero .ln>span{animation:rise 1.4s cubic-bezier(.16,1,.3,1) .15s backwards}
+.anim .hero .ln+.ln>span{animation-delay:.27s}
+.anim .who .sub,.anim .who .contact{animation:show 1.2s ease-out .75s backwards}.anim .who .contact{animation-delay:.95s}
+.anim .hero>img{animation:settle 2.6s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{translate:0 112%}}
+@keyframes show{from{opacity:0;translate:0 .8rem}}
+@keyframes settle{from{opacity:0;scale:1.12}}
+@supports(animation-timeline:view()){
+ .anim .hero>img{animation:settle 2.6s cubic-bezier(.16,1,.3,1) backwards,drift linear both;animation-timeline:auto,scroll();animation-range:normal,0 100svh}
+ @keyframes drift{to{translate:0 14%}}
+}
+.cur{position:fixed;z-index:15;left:-2.9rem;top:-2.9rem;width:5.8rem;height:5.8rem;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:.98rem;pointer-events:none;scale:0;opacity:0;transition:scale .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.cur.on{scale:1;opacity:1}
+.anim dialog{transition:opacity .4s,display .4s allow-discrete,overlay .4s allow-discrete;opacity:0}
+.anim dialog[open]{opacity:1}
+@starting-style{.anim dialog[open]{opacity:0}}
+.anim dialog img{transition:scale .6s cubic-bezier(.16,1,.3,1);scale:.94}.anim dialog[open] img{scale:1}
+@starting-style{.anim dialog[open] img{scale:.94}}
+.top{view-transition-name:top}
+::view-transition-group(shot){animation-duration:.75s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+::view-transition-old(shot),::view-transition-new(shot){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(root){animation:gone .3s ease-in both}
+::view-transition-new(root){animation:come .7s cubic-bezier(.16,1,.3,1) .12s both}
+@keyframes gone{to{opacity:0}}
+@keyframes come{from{opacity:0;translate:0 1.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
