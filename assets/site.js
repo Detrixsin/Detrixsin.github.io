@@ -34,7 +34,7 @@ addEventListener('DOMContentLoaded', () => {
   // once the page is up, fetch the pictures further down so they are ready before you reach them
   addEventListener('load', async () => {
     if (navigator.connection && navigator.connection.saveData) return;
-    const q = $('main img[loading=lazy]'), next = async () => { for (let i; i = q.shift();) { i.loading = 'eager'; await i.decode().catch(() => {}); } };
+    const q = $('main img[loading=lazy]').filter(i => !i.closest('.slide')), next = async () => { for (let i; i = q.shift();) { i.loading = 'eager'; await i.decode().catch(() => {}); } };
     next(); next();
   });
   // design: thumbnails swap the big picture
@@ -42,10 +42,10 @@ addEventListener('DOMContentLoaded', () => {
     const big = s.querySelector('.big'), img = s.querySelector('.big img'), th = $('.thumbs button', s);
     // fetch the light copy of every picture as the project comes near, so a click shows it at once
     const got = new Map(), mid = b => b.dataset.mid || b.dataset.full;
-    const load = u => { if (!got.has(u)) { const i = new Image(); i.src = u; const o = { i, ok: false }; o.p = i.decode().then(() => { o.ok = true; }, () => { got.delete(u); }); got.set(u, o); } return got.get(u); };
-    const warm = () => th.forEach(b => load(mid(b)));
+    const load = (u, now) => { if (!got.has(u) || now && !got.get(u).ok && !got.get(u).now) { const i = new Image(); i.fetchPriority = now ? 'high' : 'low'; i.src = u; const o = { i, now, ok: false }; o.p = i.decode().then(() => { o.ok = true; }, () => { got.delete(u); }); got.set(u, o); } return got.get(u); };
+    const warm = async () => { $('img', s).forEach(i => i.loading = 'eager'); for (const b of th.slice(1)) await load(mid(b)).p; };
     if ('IntersectionObserver' in window && !(navigator.connection && navigator.connection.saveData)) { const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); warm(); } }, { rootMargin: '150% 0px' }); near.observe(s); }
-    th.forEach(b => b.addEventListener('pointerenter', () => load(mid(b))));
+    th.forEach(b => b.addEventListener('pointerenter', () => load(mid(b), 1)));
     th.forEach(b => b.onclick = () => {
       th.forEach(t => t.setAttribute('aria-pressed', t === b));
       const src = big.dataset.full = b.dataset.full;
@@ -54,13 +54,13 @@ addEventListener('DOMContentLoaded', () => {
         const m = mid(b);
         // light copy if it is here, else the thumbnail; then sharpen in place
         img.removeAttribute('srcset'); img.src = load(m).ok ? m : b.querySelector('img').src;
-        const up = u => load(u).p.then(() => { if (big.dataset.full === src && got.has(u)) img.src = u; });
+        const up = u => load(u, 1).p.then(() => { if (big.dataset.full === src && got.has(u)) img.src = u; });
         up(m).then(() => { if (src !== m && big.dataset.full === src && big.clientWidth * devicePixelRatio > 1500) up(src); });
         big.classList.toggle('studio', b.dataset.bg === 'studio'); big.classList.toggle('dark', b.dataset.bg === 'dark'); img.alt = b.querySelector('img').alt;
       };
       if (calm) return swap();
       const out = img.animate({ opacity: [1, 0] }, { duration: 110, easing: 'ease-in', fill: 'forwards' });
-      load(mid(b)); out.finished.then(() => {
+      load(mid(b), 1); out.finished.then(() => {
         swap(); out.cancel();
         if (big.dataset.full === src) img.animate({ opacity: [0, 1], scale: [1.02, 1] }, { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
       }).catch(() => {});
